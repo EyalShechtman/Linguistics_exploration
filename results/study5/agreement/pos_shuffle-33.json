@@ -1,0 +1,127 @@
+{
+  "arm": "pos_shuffle",
+  "seed": 33,
+  "curve": [
+    {
+      "examples": 0,
+      "overall": 0.5,
+      "conflict": 0.5,
+      "match": 0.5,
+      "loss": 0.6989299058914185
+    },
+    {
+      "examples": 800,
+      "overall": 0.6944444179534912,
+      "conflict": 0.5,
+      "match": 0.8888888955116272,
+      "loss": 0.5425439476966858
+    },
+    {
+      "examples": 1600,
+      "overall": 0.8888888955116272,
+      "conflict": 0.7777777910232544,
+      "match": 1.0,
+      "loss": 0.39688733220100403
+    },
+    {
+      "examples": 2400,
+      "overall": 0.9694444537162781,
+      "conflict": 0.9666666388511658,
+      "match": 0.9722222089767456,
+      "loss": 0.10452583432197571
+    },
+    {
+      "examples": 3200,
+      "overall": 1.0,
+      "conflict": 1.0,
+      "match": 1.0,
+      "loss": 0.0025678230449557304
+    },
+    {
+      "examples": 4000,
+      "overall": 1.0,
+      "conflict": 1.0,
+      "match": 1.0,
+      "loss": 0.0010794966947287321
+    },
+    {
+      "examples": 4800,
+      "overall": 1.0,
+      "conflict": 1.0,
+      "match": 1.0,
+      "loss": 0.0007453720318153501
+    },
+    {
+      "examples": 5600,
+      "overall": 1.0,
+      "conflict": 1.0,
+      "match": 1.0,
+      "loss": 0.0006484457990154624
+    },
+    {
+      "examples": 6400,
+      "overall": 1.0,
+      "conflict": 1.0,
+      "match": 1.0,
+      "loss": 0.0004926907713524997
+    },
+    {
+      "examples": 7200,
+      "overall": 1.0,
+      "conflict": 1.0,
+      "match": 1.0,
+      "loss": 0.0004117905627936125
+    },
+    {
+      "examples": 8000,
+      "overall": 1.0,
+      "conflict": 1.0,
+      "match": 1.0,
+      "loss": 0.00035374151775613427
+    },
+    {
+      "examples": 8800,
+      "overall": 1.0,
+      "conflict": 1.0,
+      "match": 1.0,
+      "loss": 0.0003097779117524624
+    },
+    {
+      "examples": 9600,
+      "overall": 1.0,
+      "conflict": 1.0,
+      "match": 1.0,
+      "loss": 0.0002747188264038414
+    },
+    {
+      "examples": 10400,
+      "overall": 1.0,
+      "conflict": 1.0,
+      "match": 1.0,
+      "loss": 0.00024553012917749584
+    },
+    {
+      "examples": 11200,
+      "overall": 1.0,
+      "conflict": 1.0,
+      "match": 1.0,
+      "loss": 0.00022078050824347883
+    },
+    {
+      "examples": 12000,
+      "overall": 1.0,
+      "conflict": 1.0,
+      "match": 1.0,
+      "loss": 0.00019964255625382066
+    },
+    {
+      "examples": 12800,
+      "overall": 1.0,
+      "conflict": 1.0,
+      "match": 1.0,
+      "loss": 0.00018134611309506
+    }
+  ],
+  "criterion": 3200,
+  "signature": "0c25fa2b78003ef28e94c8277179067778d110cbbd52062883efa44582ea2b1a"
+}

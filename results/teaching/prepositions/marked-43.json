@@ -1,0 +1,112 @@
+{
+  "by": {
+    "post_seen_match": 1.0,
+    "post_seen_conflict": 1.0,
+    "post_unseen_match": 1.0,
+    "post_unseen_conflict": 1.0,
+    "front_seen_match": 1.0,
+    "front_seen_conflict": 1.0,
+    "front_unseen_match": 1.0,
+    "front_unseen_conflict": 1.0,
+    "accuracy": 1.0
+  },
+  "behind": {
+    "post_seen_match": 1.0,
+    "post_seen_conflict": 1.0,
+    "post_unseen_match": 1.0,
+    "post_unseen_conflict": 1.0,
+    "front_seen_match": 1.0,
+    "front_seen_conflict": 1.0,
+    "front_unseen_match": 1.0,
+    "front_unseen_conflict": 1.0,
+    "accuracy": 1.0
+  },
+  "around": {
+    "post_seen_match": 1.0,
+    "post_seen_conflict": 1.0,
+    "post_unseen_match": 1.0,
+    "post_unseen_conflict": 1.0,
+    "front_seen_match": 1.0,
+    "front_seen_conflict": 1.0,
+    "front_unseen_match": 1.0,
+    "front_unseen_conflict": 1.0,
+    "accuracy": 1.0
+  },
+  "outside": {
+    "post_seen_match": 1.0,
+    "post_seen_conflict": 1.0,
+    "post_unseen_match": 1.0,
+    "post_unseen_conflict": 1.0,
+    "front_seen_match": 1.0,
+    "front_seen_conflict": 1.0,
+    "front_unseen_match": 1.0,
+    "front_unseen_conflict": 1.0,
+    "accuracy": 1.0
+  },
+  "under": {
+    "post_seen_match": 1.0,
+    "post_seen_conflict": 1.0,
+    "post_unseen_match": 1.0,
+    "post_unseen_conflict": 1.0,
+    "front_seen_match": 1.0,
+    "front_seen_conflict": 1.0,
+    "front_unseen_match": 1.0,
+    "front_unseen_conflict": 1.0,
+    "accuracy": 1.0
+  },
+  "in": {
+    "post_seen_match": 1.0,
+    "post_seen_conflict": 1.0,
+    "post_unseen_match": 1.0,
+    "post_unseen_conflict": 1.0,
+    "front_seen_match": 1.0,
+    "front_seen_conflict": 1.0,
+    "front_unseen_match": 1.0,
+    "front_unseen_conflict": 1.0,
+    "accuracy": 1.0
+  },
+  "from": {
+    "post_seen_match": 1.0,
+    "post_seen_conflict": 1.0,
+    "post_unseen_match": 1.0,
+    "post_unseen_conflict": 1.0,
+    "front_seen_match": 1.0,
+    "front_seen_conflict": 1.0,
+    "front_unseen_match": 1.0,
+    "front_unseen_conflict": 1.0,
+    "accuracy": 1.0
+  },
+  "on": {
+    "post_seen_match": 1.0,
+    "post_seen_conflict": 1.0,
+    "post_unseen_match": 1.0,
+    "post_unseen_conflict": 1.0,
+    "front_seen_match": 1.0,
+    "front_seen_conflict": 1.0,
+    "front_unseen_match": 1.0,
+    "front_unseen_conflict": 1.0,
+    "accuracy": 1.0
+  },
+  "near": {
+    "post_seen_match": 1.0,
+    "post_seen_conflict": 1.0,
+    "post_unseen_match": 1.0,
+    "post_unseen_conflict": 0.8333333134651184,
+    "front_seen_match": 1.0,
+    "front_seen_conflict": 0.32870370149612427,
+    "front_unseen_match": 1.0,
+    "front_unseen_conflict": 0.1666666716337204,
+    "accuracy": 0.8116319179534912
+  },
+  "with": {
+    "post_seen_match": 1.0,
+    "post_seen_conflict": 1.0,
+    "post_unseen_match": 1.0,
+    "post_unseen_conflict": 0.875,
+    "front_seen_match": 1.0,
+    "front_seen_conflict": 0.3055555522441864,
+    "front_unseen_match": 1.0,
+    "front_unseen_conflict": 0.0833333358168602,
+    "accuracy": 0.8046875
+  }
+}

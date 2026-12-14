@@ -1,0 +1,19 @@
+{
+  "bits": 3.664314123902132,
+  "regular_plural_subject_verb_agreement_1": 0.49411764705882355,
+  "distractor_agreement_relative_clause": 0.5337995337995338,
+  "determiner_noun_agreement_1": 0.5058823529411764,
+  "anaphor_number_agreement": 0.5117647058823529,
+  "grammar": 0.5113910599204716,
+  "local_logit_shift": 0.041832351684570314,
+  "attractor_logit_shift": -0.008268041610717774,
+  "arm": "rich",
+  "seed": 22,
+  "pairs": {
+    "regular_plural_subject_verb_agreement_1": 850,
+    "distractor_agreement_relative_clause": 429,
+    "determiner_noun_agreement_1": 850,
+    "anaphor_number_agreement": 850
+  },
+  "symbols": 122368
+}

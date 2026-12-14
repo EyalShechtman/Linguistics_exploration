@@ -1,0 +1,19 @@
+{
+  "bits": 3.7017713062617514,
+  "regular_plural_subject_verb_agreement_1": 0.46588235294117647,
+  "distractor_agreement_relative_clause": 0.5361305361305362,
+  "determiner_noun_agreement_1": 0.5047058823529412,
+  "anaphor_number_agreement": 0.5058823529411764,
+  "grammar": 0.5031502810914575,
+  "local_logit_shift": 0.05303299427032471,
+  "attractor_logit_shift": -0.00618412971496582,
+  "arm": "fr",
+  "seed": 33,
+  "pairs": {
+    "regular_plural_subject_verb_agreement_1": 850,
+    "distractor_agreement_relative_clause": 429,
+    "determiner_noun_agreement_1": 850,
+    "anaphor_number_agreement": 850
+  },
+  "symbols": 122368
+}

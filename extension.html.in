@@ -1,0 +1,169 @@
+<style>
+#more,#suffix{padding-block:44px}.study3 .focus{padding:24px;border-radius:14px;background:#172d59;color:white;margin:24px 0}.study3 .focus p{margin:0 0 12px}.study3 .focus small{color:#c6d6f5}.study3 .track{position:relative;display:flex;height:15px;border-radius:3px;background:#e3e9f3;overflow:hidden}.study3 .focus .track{background:#42567a}.study3 .track span{background:var(--blue)}.study3 .track:after{content:'';position:absolute;left:50%;top:0;height:100%;border-left:1px dashed currentColor;opacity:.6}
+.study3 .row{display:grid;grid-template-columns:150px 1fr 64px;align-items:center;gap:12px;margin:8px 0;font-size:15px;font-variant-numeric:tabular-nums}.study3 .row b{text-align:right}
+.study3 .focus .row{grid-template-columns:150px 1fr 87px;font-size:17px}.study3 .focus .row b{font-size:24px}
+.study3 .scaleTable th{white-space:normal;min-width:85px}.study3 .scaleTable tr td:first-child{font-weight:550}.study3 figure h3{margin-top:0}
+.study3 .step{display:inline-block;border-radius:4px;padding:1px 7px;background:#dbe5ff;color:#1a419a}
+.study3 .strip{display:flex;align-items:baseline;gap:4px;flex-wrap:wrap;font-size:20px;margin-block:6px}.strip span{border:1px solid #abbeda;background:white;border-radius:5px;padding:4px 9px}.strip .endTag{color:white;background:#007468}.strip .numTag{color:white;background:#254cca}
+.study3 .pairplot{display:grid;grid-template-columns:66px 1fr 112px;gap:14px;align-items:center;font-size:14px;font-variant-numeric:tabular-nums}.study3 .pairplot>div{position:relative;height:20px;background:linear-gradient(to right,transparent 49.8%,#a2b5cb 49.8% 50.2%,transparent 50.2%)}.study3 .pairplot em{height:2px;position:absolute;background:#9aaac6;top:9px}.study3 .pairplot i{position:absolute;top:4px;width:12px;height:12px;border-radius:50%;transform:translateX(-50%)}.study3 .pairplot strong{text-align:right}
+@media(max-width:600px){.study3 .focus{padding:14px}.study3 .row,.study3 .focus .row{grid-template-columns:104px 1fr 55px;gap:6px;font-size:13px}.study3 .focus .row b{font-size:16px}.study3 .pairplot{grid-template-columns:44px 1fr 89px;gap:9px;font-size:12px}.study3 .strip{font-size:16px}}
+</style>
+<section id="more" class="study3">
+<div class="annot">Extended experiment · 4× the English practice</div>
+<h2>More training made one mistake more likely.</h2>
+<p class="lead">The models got better at predicting English text. But when the closest noun suggested the wrong verb, the English-only models followed that misleading cue more often.</p>
+<div class="focus"><p><strong>The dog near the cats …</strong> &nbsp; Accuracy on sentences with conflicting nouns</p><div id="longLead"></div><small>Five paired English-only runs. The dashed mark indicates guessing between two verbs. This measures a group of sentence pairs, not just the example above.</small></div>
+<p>The biggest gain came from changing how we showed the model a word. In eight new runs with direct feedback, separating the plural “s” raised accuracy from <strong>33.6% to 89.0%</strong> on a specific test with withheld nouns. Moving the distracting phrase to the front reduced the final score to 54.1%. <a href="#suffix">Try the ending experiment.</a></p>
+<h3>Follow the same model for 3,600 more updates</h3>
+<p>We replayed each of the 75 word-level runs from its original random start. At 230,400 English targets we checked every recorded probe value against the previous run. We then kept the optimizer and training sequence going until 921,600 targets. These counts include repeats.</p>
+<figure>
+<div class="controls"><label>Prior exposure<select id="longArm"></select></label><label>Training run<select id="longSeed"></select></label></div>
+<div id="longTrace"></div>
+<div class="legend"><span class="blue">━ Both nouns agree</span> &nbsp; <span class="plum">┄ Nouns conflict</span></div>
+<div class="scroll" id="longRows"></div>
+<figcaption>Horizontal axis shows total English prediction targets. Vertical axis shows accuracy. The two lines come from equally sized subsets. “Text cost” is development bits per token, where lower is better. The first checkpoint here is the last checkpoint in the earlier study.</figcaption></figure>
+<p id="longDescription"></p>
+<aside><strong>What the average hides.</strong> If a model always follows the nearest noun, it gets every matching item right and every conflict item wrong. Its average is 50%. A widening gap is consistent with that shortcut. The scores alone cannot tell us the internal algorithm.</aside>
+<h3>What if the extra text is new?</h3>
+<p>We branched the five English-only runs at the same point. One branch kept sampling the original web text. The other sampled 691,200 more targets from <a href="https://huggingface.co/datasets/Salesforce/wikitext">WikiText-2</a>, using the original vocabulary and the same optimizer settings.</p>
+<div class="scroll" id="wikiTable"></div>
+<p id="wikiConclusion"></p>
+<p class="note">The WikiText pool contains about 2.02 million symbols. Windows can repeat. The original vocabulary collapses about 38% of the new stream into the unknown token, versus 22% in the original stream. Article style and tokenization also change. This branch cannot isolate the effect of novelty.</p>
+<h3>What changed for the original three questions?</h3>
+<p><strong>Hebrew.</strong> On conflict items, Hebrew finished at 39.0%, above English-only at 36.7% but below shuffled Hebrew at 40.6%. That gives little reason to credit Hebrew word order.</p>
+<p><strong>Morphology.</strong> Synthetic agreement finished at 39.9%, versus 39.0% for scrambled markers. Turkish scored 38.2% and French 36.0%. None of those histories broke the reliance on a nearby noun.</p>
+<p><strong>Degraded cues.</strong> Sentence lengths and stress beat their shuffled controls on conflict items by 1.6 and 2.5 points, respectively, while part-of-speech tags trailed by 1.4 points. Across all 15 histories, combined long-distance accuracy remained between 50.2% and 51.2%. A better conflict score can come at the expense of matching items.</p>
+<details><summary>All training histories at 921,600 targets</summary>
+<div class="scroll" id="longAll"></div>
+<p class="note">The test text is the same English Web Treebank split throughout. Each row reports the mean of five matched starts. Agreement probes use is/are, was/were and has/have. The original selection of simple and longer prefixes is unchanged.</p></details>
+</section>
+<section id="suffix" class="study3">
+<div class="annot">A separate experiment · direct teaching</div>
+<h2>Can one small ending travel to a new word?</h2>
+<p class="lead">With whole-word tokens, “dog” and “dogs” have unrelated IDs. If the model learns something useful about “dogs,” it cannot see that “cats” ends the same way. What happens if both plurals share one symbol?</p>
+<figure>
+<h3>Look inside the tokenizer</h3>
+<div id="endingSwitch" class="controls"><button data-encoding="whole">Whole words</button><button data-encoding="split">Separate s</button><button data-encoding="marked">Two explicit markers</button></div>
+<div id="endingTokens"></div><p id="endingExplanation"></p>
+<figcaption>Each box is one input position. The marker version always uses two positions per noun. It supplies the number explicitly, so it tests what the model can do with an ideal cue. Only the 16 regular nouns in this task receive this treatment.</figcaption>
+</figure>
+<p>This time we supplied the correct answer. From the earlier 230,400-target checkpoints, the model learned to pick between two verbs, with feedback after each batch. Its training examples varied the opening words, adjectives, nouns and prepositions. The same examples and answer labels were used across encodings.</p>
+<div class="split"><div><b>Subject first</b><div class="example"><b class="blue">The dogs</b> near <span class="plum">the cat</span> are …</div><p>The nearest noun is misleading.</p></div>
+<div><b>Distractor first</b><div class="example">Near <span class="plum">the cat</span>, <b class="blue">the dogs</b> are …</div><p>The first noun is misleading.</p></div></div>
+<p class="note">The examples show normal capitalization and a reading comma. Model inputs were lowercase without punctuation. Some noun combinations sound unusual. Here the goal is to distinguish word order strategies.</p>
+<h3>Where did practice help?</h3>
+<p>We reserved four nouns from the targeted lessons. They could still occur in earlier English training. The words “near” and “with” were also withheld from these lessons. Try changing the order and the subject pool to see where the effect breaks down.</p>
+<figure>
+<div class="controls"><label>Order<select id="frame"><option value="post">Subject first</option><option value="front">Distractor first</option></select></label>
+<label>Subject nouns<select id="familiar"><option value="unseen">Withheld from lessons</option><option value="seen">Practiced in lessons</option></select></label>
+<label>Number<select id="agreement"><option value="conflict">Conflicting</option><option value="match">Matching</option></select></label></div>
+<div id="endingBars"></div><label>Examples seen · <output id="exampleCount"></output><input id="exampleSlider" type="range" min="0" max="10" step="1" value="10"></label>
+<figcaption>Average over five initial seeds. All three encodings use the same original English-only checkpoints and the same lessons. The slider shows discrete evaluations, including the point before any feedback.</figcaption>
+</figure>
+<p id="endingResult"></p>
+<h3>Did the result survive another eight starts?</h3>
+<p>After seeing the first five runs, we fixed the main comparison and tried eight new seeds. Each time we held out four nouns, rotating the sets so each noun was held out twice. The endpoint was conflict accuracy after 36,864 labeled examples with the subject first. The opposite order is a secondary check.</p>
+<figure><div class="controls"><label>Comparison<select id="confirmOrder"><option value="post">Subject first · primary</option><option value="front">Distractor first · secondary</option></select></label></div>
+<div class="legend"><span class="plum">● Whole words</span> &nbsp; <span class="teal">● Separate s</span></div>
+<div id="confirmDots" class="pairplot"></div><p id="confirmResult"></p><figcaption>Each row is one paired run. The scale goes from 0% to 100% with a midpoint at 50%. Exact values and noun assignments appear below.</figcaption>
+<details><summary>See the held-out nouns and paired scores</summary><div class="scroll" id="confirmRows"></div></details></figure>
+<aside>Splitting a regular ending gives the model a cue it can share. This result does not show that it discovered the ending on its own. We gave it that segmentation and directly rewarded correct verb choices. Irregular plurals such as “children” and unfamiliar sentence structures remain open tests.</aside>
+<h3>Can a single preposition change the answer?</h3>
+<p>We replayed all 15 initial encoding runs and changed only the preposition at evaluation. The first eight words appeared in practice. The last two did not. Darker cells mean greater accuracy on conflicts involving subjects withheld from lessons.</p>
+<div class="controls"><label>Encoding<select id="prepEncoding"><option value="split">Separate s</option><option value="whole">Whole words</option><option value="marked">Explicit number markers</option></select></label></div>
+<div class="scroll" id="prepRows"></div><p id="prepResult"></p>
+<h3>Back to the first-language question</h3>
+<p>To compare Hebrew, synthetic agreement and degraded speech cues fairly, we also ran the same 9,216 labeled examples on every earlier model. Here all use whole words. These shorter lessons branch from 230,400 English targets, independently of the longer training experiment.</p>
+<div class="controls"><label>Practice examples<select id="lessonStep"></select></label><label>Subject pool<select id="lessonNouns"><option value="seen">Practiced nouns</option><option value="unseen">Withheld nouns</option></select></label></div>
+<div class="scroll" id="lessonTable"></div>
+<p class="note">Both order columns show conflict accuracy. “Either order” gives them equal weight. The first two rows vary the lessons for English-only models. All other rows use both orders. Matching cases are excluded here so that a preferred noun position cannot inflate both scores.</p>
+<details><summary>Design, checks and limitations</summary>
+<p>We used 12 practice nouns and reserved week, plan, picture and restaurant for the initial encoding comparison. Direct teaching uses AdamW at 0.0008, 24 examples per update and a binary loss over a specified verb pair. Each full batch balances subject and distractor number, verb family and, in the mixed condition, phrase order. The local control omits the distractor. All model layers can update.</p>
+<p>The evaluation uses 16 subject nouns, three other nouns per subject, two prepositions, four number combinations, two orders and three verb families. This gives 768 prefixes and 2,304 choices per run. In a single order, 144 conflict choices use withheld subjects. These items are related. We use paired training runs as the unit of comparison.</p>
+<p>The follow-up uses seeds 61 through 68. Each starts with ordinary English training and no prior language. The reported sign-flip probability enumerates all 256 ways to reverse the signs of eight paired differences under an exchangeability assumption. The same vocabulary and overlapping noun sets limit generalization. This was a follow-up defined after inspecting the first five starts, not an independent lab replication.</p>
+<p>For research on explicit syntactic feedback, see <a href="https://aclanthology.org/2020.acl-main.309/">Noji and Takamura</a>. These experiments address transformer learning, with no measurements of infants or prenatal sound.</p></details>
+<p><a href="#results">Continue to the original experiments and sentence simulator ↓</a></p>
+</section>
+<script>
+document.addEventListener('DOMContentLoaded',()=>{
+const B=/*BUNDLE*/,hist=B.history,pr=B.supervised;
+const labels={...L,wiki:'Switch to WikiText',local:'English only · local lessons',post:'English only · subject first',split:'Separate s',whole:'Whole words',marked:'Two markers'};
+const at=(arm,i,k)=>mean(hist[arm].map(r=>r.points.at(i)[k]));
+const bar=(name,value,colour)=>'<div class="row"><span>'+name+'</span><div class="track"><span style="width:'+100*value+'%;background:'+colour+'"></span></div><b>'+pct(value)+'</b></div>';
+$('longLead').innerHTML=bar('230,400 targets',at('scratch',0,'conflict'),'#b9ceff')+bar('921,600 targets',at('scratch',-1,'conflict'),'#79e2ce');
+options('longArm',Object.fromEntries(Object.keys(hist).map(k=>[k,labels[k]])),'scratch');
+options('longSeed',{all:'Mean of five',...seeds},'all');
+function drawLong(){
+ let arm=$('longArm').value,items=hist[arm].filter(r=>$('longSeed').value==='all'||r.seed===$('longSeed').value);
+ const avg=(i,k)=>mean(items.map(r=>r.points[i][k])),pts=items[0].points;
+ const X=i=>56+474*(pts[i].step-1200)/3600,Y=v=>215-192*v;
+ let s='';
+ for(const y of [0,.25,.5,.75,1])s+=line(56,Y(y),530,Y(y),y===.5?'#667b99':grid,1,y===.5?'4 4':'')+text(48,Y(y)+5,Math.round(100*y)+'%','end',16);
+ for(const k of ['match','conflict']){
+  const col=k==='match'?blue:plum;
+  pts.forEach((p,i)=>{let y=Y(avg(i,k)),x=X(i);
+   if(i)s+=line(X(i-1),Y(avg(i-1,k)),x,y,col,3,k==='conflict'?'6 4':'');
+   s+='<circle cx="'+x+'" cy="'+y+'" r="4" fill="'+col+'"><title>'+pct(avg(i,k))+'</title></circle>';
+   if(k==='match')s+=text(x,241,Math.round(p.step*.192)+'k','middle',16)
+  })
+ }
+ $('longTrace').innerHTML=wrap(580,250,s,'Matching and conflicting noun accuracy with added training');
+ $('longRows').innerHTML=table(['Targets','Match','Conflict','Average','Text cost'],pts.map((p,i)=>[(p.step*192).toLocaleString('en-US'),...['match','conflict','distant'].map(k=>pct(avg(i,k))),avg(i,'bits').toFixed(3)]));
+ const d=k=>sign(100*(avg(4,k)-avg(0,k)));
+ $('longDescription').textContent=labels[arm]+' · Matching items changed by '+d('match')+' percentage points and conflicting items by '+d('conflict')+'. The combined change was '+d('distant')+' points.';
+}
+$('longArm').onchange=$('longSeed').onchange=drawLong;drawLong();
+function longRow(a,old=false){
+ return [old?'Before extra training':labels[a],...['local','match','conflict','distant'].map(k=>pct(at(a,old?0:-1,k))),mean(hist[a].map(r=>r[old?'start':'end'])).toFixed(3)]
+}
+let cols=['Exposure','Local','Match','Conflict','Longer items','Test bits ↓'];
+$('wikiTable').innerHTML=table(cols,[longRow('scratch',true),longRow('scratch'),longRow('wiki')]);
+$('wikiConclusion').textContent='New text raised conflict accuracy relative to repeating the original text. But the models paid a higher prediction cost on the original English test set. A smaller gap can occur when a model loses a strong preference for the nearest noun.';
+$('longAll').innerHTML=table(cols,Object.keys(hist).map(a=>longRow(a)));
+const tokens={whole:['the','dogs','near','the','cat'],split:['the','dog','s','near','the','cat'],marked:['the','dog','plural','near','the','cat','singular']};
+const explanations={whole:'The plural has its own learned vector. No shared ending is visible.',split:'One new input token stands for the regular plural ending. Singular words stay as they are.',marked:'Every noun now takes two slots. Number remains available without making plural phrases longer.'};
+function selectEnding(k){
+ $('endingSwitch').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.encoding===k));
+ $('endingTokens').innerHTML='<div class="strip">'+tokens[k].map(t=>'<span class="'+(t==='s'?'endTag':['plural','singular'].includes(t)?'numTag':'')+'">'+t+'</span>').join('')+'</div>';
+ $('endingExplanation').textContent=explanations[k]
+}
+$('endingSwitch').querySelectorAll('button').forEach(b=>b.onclick=()=>selectEnding(b.dataset.encoding));selectEnding('split');
+const score=(arm,k,i=-1)=>mean(pr[arm].map(r=>r.at(i)[k]));
+function endingChart(){
+ let key=['frame','familiar','agreement'].map(id=>$(id).value).join('_'),i=+$('exampleSlider').value;
+ $('exampleCount').textContent=pr.whole[0][i].examples.toLocaleString('en-US');
+ $('endingBars').innerHTML=['whole','split','marked'].map((a,j)=>bar(labels[a],score(a,key,i),[plum,green,blue][j])).join('');
+ $('endingResult').textContent='At this checkpoint, separating the ending changed accuracy by '+sign(100*(score('split',key,i)-score('whole',key,i)))+' percentage points relative to whole words. The fixed-length marker version scored '+pct(score('marked',key,i))+'.'
+}
+for(const id of ['exampleSlider','frame','familiar','agreement'])$(id).oninput=endingChart;endingChart();
+function confirmChart(){
+ const key=$('confirmOrder').value+'_unseen_conflict',d=B.conf.map(r=>[r.seed,r.held.join(', '),r.whole.at(-1)[key],r.split.at(-1)[key]]);
+ const diff=d.map(r=>r[3]-r[2]),m=mean(diff);
+ let extreme=0;
+ for(let mask=0;mask<256;mask++){let flip=mean(diff.map((v,i)=>mask&(1<<i)?v:-v));if(Math.abs(flip)>=Math.abs(m)-1e-9)extreme++}
+ $('confirmDots').innerHTML=d.map(([s,held,a,b])=>'<span>'+s+'</span><div><em style="left:'+100*Math.min(a,b)+'%;width:'+100*Math.abs(a-b)+'%"></em><i style="background:'+plum+';left:'+100*a+'%"></i><i style="background:'+green+';left:'+100*b+'%"></i></div><strong>'+pct(a)+' / '+pct(b)+'</strong>').join('');
+ $('confirmResult').textContent='Mean accuracy went from '+pct(mean(d.map(r=>r[2])))+' to '+pct(mean(d.map(r=>r[3])))+' ('+sign(m*100)+' points). Splitting helped in '+diff.filter(v=>v>0).length+' of 8 starts. Two-sided sign-flip p = '+(extreme/256).toFixed(4)+'.';
+ $('confirmRows').innerHTML=table(['Seed','Reserved nouns','Whole','Separate s','Change (pp)'],d.map(([s,n,a,b])=>[s,n,pct(a),pct(b),sign(100*(b-a))]))
+}
+$('confirmOrder').onchange=confirmChart;confirmChart();
+function preps(){
+ const runs=B.prep[$('prepEncoding').value],keys=Object.keys(runs[0]);
+ const get=(word,frame)=>mean(runs.map(r=>r[word][frame+'_unseen_conflict']));
+ const newWord=w=>['near','with'].includes(w);
+ $('prepRows').innerHTML=table(['Preposition','In practice?','Subject first','Distractor first'],keys.map(w=>[w,newWord(w)?'No':'Yes',pct(get(w,'post')),pct(get(w,'front'))]));
+ $('prepRows').querySelectorAll('tbody tr').forEach(row=>{for(const td of [...row.cells].slice(2))td.style.backgroundColor='rgba(0,125,108,'+parseFloat(td.textContent)*.003+')'});
+ const group=novel=>mean(keys.filter(w=>newWord(w)===novel).map(w=>get(w,'front')));
+ $('prepResult').textContent='With the distractor first, average accuracy was '+pct(group(false))+' for the eight practiced prepositions and '+pct(group(true))+' for “near” and “with.” The practiced and reserved sets contain different words. Their identities may matter as well as familiarity.';
+}
+$('prepEncoding').onchange=preps;preps();
+options('lessonStep',Object.fromEntries(pr.scratch[0].map((p,i)=>[i,p.examples.toLocaleString('en-US')])),'6');
+function lesson(){
+ const idx=+$('lessonStep').value,k='_'+$('lessonNouns').value+'_conflict';
+ $('lessonTable').innerHTML=table(['Exposure','Subject first','Distractor first','Either order'],['local','post',...Object.keys(L)].map(a=>{
+  let p=score(a,'post'+k,idx),q=score(a,'front'+k,idx);
+  return [labels[a],pct(p),pct(q),pct((p+q)/2)]
+ }))
+}
+$('lessonStep').onchange=$('lessonNouns').onchange=lesson;lesson();
+});
+</script>

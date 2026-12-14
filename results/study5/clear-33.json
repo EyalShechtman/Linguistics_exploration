@@ -1,0 +1,73 @@
+{
+  "seed": 33,
+  "arm": "clear",
+  "preloss": 2.5117411613464355,
+  "curve": [
+    {
+      "tokens": 0,
+      "bits": 6.728400545443377,
+      "regular_plural_subject_verb_agreement_1": 0.5933333333333334,
+      "distractor_agreement_relative_clause": 0.5133333333333333,
+      "determiner_noun_agreement_1": 0.49333333333333335,
+      "anaphor_number_agreement": 0.5666666666666667,
+      "local": 0.5,
+      "attractor": 0.5,
+      "grammar": 0.5416666666666667
+    },
+    {
+      "tokens": 61440,
+      "bits": 3.710858650777167,
+      "regular_plural_subject_verb_agreement_1": 0.44,
+      "distractor_agreement_relative_clause": 0.52,
+      "determiner_noun_agreement_1": 0.49333333333333335,
+      "anaphor_number_agreement": 0.5666666666666667,
+      "local": 0.5,
+      "attractor": 0.5,
+      "grammar": 0.505
+    },
+    {
+      "tokens": 122880,
+      "bits": 3.6398343735110745,
+      "regular_plural_subject_verb_agreement_1": 0.44666666666666666,
+      "distractor_agreement_relative_clause": 0.52,
+      "determiner_noun_agreement_1": 0.49333333333333335,
+      "anaphor_number_agreement": 0.5666666666666667,
+      "local": 0.5,
+      "attractor": 0.5,
+      "grammar": 0.5066666666666666
+    },
+    {
+      "tokens": 184320,
+      "bits": 3.5657376261873184,
+      "regular_plural_subject_verb_agreement_1": 0.41333333333333333,
+      "distractor_agreement_relative_clause": 0.5333333333333333,
+      "determiner_noun_agreement_1": 0.49333333333333335,
+      "anaphor_number_agreement": 0.49333333333333335,
+      "local": 0.5,
+      "attractor": 0.5,
+      "grammar": 0.48333333333333334
+    },
+    {
+      "tokens": 245760,
+      "bits": 3.4747417775984575,
+      "regular_plural_subject_verb_agreement_1": 0.43333333333333335,
+      "distractor_agreement_relative_clause": 0.5133333333333333,
+      "determiner_noun_agreement_1": 0.49333333333333335,
+      "anaphor_number_agreement": 0.44666666666666666,
+      "local": 0.5,
+      "attractor": 0.5,
+      "grammar": 0.4716666666666667
+    },
+    {
+      "tokens": 307200,
+      "bits": 3.3948130125926177,
+      "regular_plural_subject_verb_agreement_1": 0.4,
+      "distractor_agreement_relative_clause": 0.5333333333333333,
+      "determiner_noun_agreement_1": 0.49333333333333335,
+      "anaphor_number_agreement": 0.4266666666666667,
+      "local": 0.5,
+      "attractor": 0.45,
+      "grammar": 0.4633333333333334
+    }
+  ]
+}

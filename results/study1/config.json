@@ -1,0 +1,48 @@
+{
+  "study": 1,
+  "args": {
+    "width": 48,
+    "depth": 2,
+    "context": 64,
+    "batch": 8,
+    "steps": 600,
+    "interval": 120,
+    "pairs": 150,
+    "held": 16384,
+    "threads": 1,
+    "lr": 0.003,
+    "seeds": [
+      11,
+      22,
+      33
+    ],
+    "save": true,
+    "test": false,
+    "out": "results/study1"
+  },
+  "arms": [
+    "scratch",
+    "he",
+    "he_shuffle"
+  ],
+  "contrasts": [
+    [
+      "he",
+      "scratch"
+    ],
+    [
+      "he",
+      "he_shuffle"
+    ]
+  ],
+  "pairs": {
+    "regular_plural_subject_verb_agreement_1": 150,
+    "distractor_agreement_relative_clause": 150,
+    "determiner_noun_agreement_1": 150,
+    "anaphor_number_agreement": 150,
+    "local": 100,
+    "attractor": 100
+  },
+  "torch": "2.15.0",
+  "fingerprint": "c3f71a5a0b1b193ef301b425b1b0a482b9c02da8b83177ab0414adb99c675575"
+}

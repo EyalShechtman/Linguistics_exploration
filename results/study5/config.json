@@ -1,0 +1,73 @@
+{
+  "study": 5,
+  "args": {
+    "width": 48,
+    "depth": 2,
+    "context": 64,
+    "batch": 8,
+    "steps": 600,
+    "interval": 120,
+    "pairs": 150,
+    "held": 16384,
+    "threads": 1,
+    "lr": 0.003,
+    "seeds": [
+      11,
+      22,
+      33
+    ],
+    "save": true,
+    "test": false,
+    "out": "results/study5"
+  },
+  "arms": [
+    "scratch",
+    "boundary",
+    "boundary_shuffle",
+    "stress",
+    "stress_shuffle",
+    "pos",
+    "pos_shuffle",
+    "clear"
+  ],
+  "contrasts": [
+    [
+      "boundary",
+      "scratch"
+    ],
+    [
+      "boundary",
+      "boundary_shuffle"
+    ],
+    [
+      "stress",
+      "scratch"
+    ],
+    [
+      "stress",
+      "stress_shuffle"
+    ],
+    [
+      "pos",
+      "scratch"
+    ],
+    [
+      "pos",
+      "pos_shuffle"
+    ],
+    [
+      "clear",
+      "scratch"
+    ]
+  ],
+  "pairs": {
+    "regular_plural_subject_verb_agreement_1": 150,
+    "distractor_agreement_relative_clause": 150,
+    "determiner_noun_agreement_1": 150,
+    "anaphor_number_agreement": 150,
+    "local": 100,
+    "attractor": 100
+  },
+  "torch": "2.15.0",
+  "fingerprint": "83430970c6302217fff3e9791841274cdb69d234b3af4b0db9e00a7730dd096b"
+}

@@ -1,0 +1,140 @@
+{
+  "arm": "scratch",
+  "seed": 42,
+  "mode": "mixed",
+  "encoding": "marked",
+  "curve": [
+    {
+      "examples": 0,
+      "post_seen_match": 0.20601852238178253,
+      "post_seen_conflict": 0.8171296119689941,
+      "post_unseen_match": 0.2430555522441864,
+      "post_unseen_conflict": 0.7708333134651184,
+      "front_seen_match": 0.2430555522441864,
+      "front_seen_conflict": 0.2083333283662796,
+      "front_unseen_match": 0.2708333432674408,
+      "front_unseen_conflict": 0.2291666716337204,
+      "accuracy": 0.37109375
+    },
+    {
+      "examples": 384,
+      "post_seen_match": 1.0,
+      "post_seen_conflict": 0.08564814925193787,
+      "post_unseen_match": 1.0,
+      "post_unseen_conflict": 0.02777777798473835,
+      "front_seen_match": 1.0,
+      "front_seen_conflict": 0.9444444179534912,
+      "front_unseen_match": 1.0,
+      "front_unseen_conflict": 0.9861111044883728,
+      "accuracy": 0.7565104365348816
+    },
+    {
+      "examples": 768,
+      "post_seen_match": 1.0,
+      "post_seen_conflict": 0.7407407164573669,
+      "post_unseen_match": 1.0,
+      "post_unseen_conflict": 0.6805555820465088,
+      "front_seen_match": 1.0,
+      "front_seen_conflict": 0.41435185074806213,
+      "front_unseen_match": 1.0,
+      "front_unseen_conflict": 0.4930555522441864,
+      "accuracy": 0.7899305820465088
+    },
+    {
+      "examples": 1536,
+      "post_seen_match": 1.0,
+      "post_seen_conflict": 0.8402777910232544,
+      "post_unseen_match": 1.0,
+      "post_unseen_conflict": 0.75,
+      "front_seen_match": 1.0,
+      "front_seen_conflict": 0.6527777910232544,
+      "front_unseen_match": 1.0,
+      "front_unseen_conflict": 0.6944444179534912,
+      "accuracy": 0.8702256679534912
+    },
+    {
+      "examples": 3072,
+      "post_seen_match": 1.0,
+      "post_seen_conflict": 1.0,
+      "post_unseen_match": 1.0,
+      "post_unseen_conflict": 1.0,
+      "front_seen_match": 1.0,
+      "front_seen_conflict": 0.5185185074806213,
+      "front_unseen_match": 1.0,
+      "front_unseen_conflict": 0.5138888955116272,
+      "accuracy": 0.8793402910232544
+    },
+    {
+      "examples": 6144,
+      "post_seen_match": 1.0,
+      "post_seen_conflict": 1.0,
+      "post_unseen_match": 1.0,
+      "post_unseen_conflict": 1.0,
+      "front_seen_match": 1.0,
+      "front_seen_conflict": 0.5,
+      "front_unseen_match": 1.0,
+      "front_unseen_conflict": 0.5,
+      "accuracy": 0.875
+    },
+    {
+      "examples": 9216,
+      "post_seen_match": 1.0,
+      "post_seen_conflict": 1.0,
+      "post_unseen_match": 1.0,
+      "post_unseen_conflict": 1.0,
+      "front_seen_match": 1.0,
+      "front_seen_conflict": 0.5,
+      "front_unseen_match": 1.0,
+      "front_unseen_conflict": 0.5,
+      "accuracy": 0.875
+    },
+    {
+      "examples": 12288,
+      "post_seen_match": 1.0,
+      "post_seen_conflict": 1.0,
+      "post_unseen_match": 1.0,
+      "post_unseen_conflict": 1.0,
+      "front_seen_match": 1.0,
+      "front_seen_conflict": 0.5,
+      "front_unseen_match": 1.0,
+      "front_unseen_conflict": 0.5,
+      "accuracy": 0.875
+    },
+    {
+      "examples": 18432,
+      "post_seen_match": 1.0,
+      "post_seen_conflict": 1.0,
+      "post_unseen_match": 1.0,
+      "post_unseen_conflict": 1.0,
+      "front_seen_match": 1.0,
+      "front_seen_conflict": 0.5,
+      "front_unseen_match": 1.0,
+      "front_unseen_conflict": 0.5,
+      "accuracy": 0.875
+    },
+    {
+      "examples": 24576,
+      "post_seen_match": 1.0,
+      "post_seen_conflict": 1.0,
+      "post_unseen_match": 1.0,
+      "post_unseen_conflict": 1.0,
+      "front_seen_match": 1.0,
+      "front_seen_conflict": 0.5,
+      "front_unseen_match": 1.0,
+      "front_unseen_conflict": 0.5,
+      "accuracy": 0.875
+    },
+    {
+      "examples": 36864,
+      "post_seen_match": 1.0,
+      "post_seen_conflict": 1.0,
+      "post_unseen_match": 1.0,
+      "post_unseen_conflict": 1.0,
+      "front_seen_match": 1.0,
+      "front_seen_conflict": 0.5,
+      "front_unseen_match": 1.0,
+      "front_unseen_conflict": 0.5,
+      "accuracy": 0.875
+    }
+  ]
+}

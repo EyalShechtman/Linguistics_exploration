@@ -1,0 +1,35 @@
+{
+  "he": {
+    "sentences": 5166,
+    "tokens": 50792,
+    "features": 2.9222909119546383,
+    "eligible": 1228,
+    "forms": 3.132802927031533
+  },
+  "tr": {
+    "sentences": 3420,
+    "tokens": 20871,
+    "features": 4.2006132911695655,
+    "eligible": 457,
+    "forms": 5.728154388017461
+  },
+  "fr": {
+    "sentences": 14450,
+    "tokens": 115812,
+    "features": 2.528477187165406,
+    "eligible": 2323,
+    "forms": 2.694827792373182
+  },
+  "en": {
+    "sentences": 11735,
+    "tokens": 70518,
+    "features": 1.5895657846223659,
+    "eligible": 1407,
+    "forms": 1.952884116078989
+  },
+  "stress_dictionary_fraction": 0.9481251905294178,
+  "english_sentences": [
+    3890,
+    7778
+  ]
+}

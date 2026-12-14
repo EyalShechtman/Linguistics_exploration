@@ -1,0 +1,64 @@
+{
+  "study": 2,
+  "args": {
+    "width": 48,
+    "depth": 2,
+    "context": 64,
+    "batch": 8,
+    "steps": 600,
+    "interval": 120,
+    "pairs": 150,
+    "held": 16384,
+    "threads": 1,
+    "lr": 0.003,
+    "seeds": [
+      11,
+      22,
+      33
+    ],
+    "save": true,
+    "test": false,
+    "out": "results/study2"
+  },
+  "arms": [
+    "scratch",
+    "he",
+    "tr",
+    "fr",
+    "rich",
+    "broken",
+    "flat"
+  ],
+  "contrasts": [
+    [
+      "rich",
+      "broken"
+    ],
+    [
+      "rich",
+      "flat"
+    ],
+    [
+      "he",
+      "fr"
+    ],
+    [
+      "tr",
+      "fr"
+    ],
+    [
+      "tr",
+      "he"
+    ]
+  ],
+  "pairs": {
+    "regular_plural_subject_verb_agreement_1": 150,
+    "distractor_agreement_relative_clause": 150,
+    "determiner_noun_agreement_1": 150,
+    "anaphor_number_agreement": 150,
+    "local": 100,
+    "attractor": 100
+  },
+  "torch": "2.15.0",
+  "fingerprint": "d45146b7822a13f53071d6dc95e11778ea3b9628e2a070a5ce903ba0499b8342"
+}

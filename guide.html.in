@@ -1,0 +1,219 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>What carries over? · An interactive language experiment</title>
+<style>
+:root{--ink:#16274a;--blue:#254cca;--plum:#913778;--mint:#007468;--pale:#eef3ff;--line:#ccd6e8}
+*{box-sizing:border-box}body{margin:0;background:#fcfdff;color:var(--ink);font:17px/1.62 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+main,header,nav>div,footer{max-width:1040px;margin:auto;padding:0 32px}header{padding-top:55px}p,li{max-width:74ch}a{color:var(--blue);text-underline-offset:4px}
+h1,h2,h3{line-height:1.08;letter-spacing:-.045em;margin:0 0 20px;text-wrap:balance}
+h1{font-size:clamp(44px,7vw,87px);max-width:18ch}h2{font-size:clamp(32px,4vw,51px)}h3{font-size:25px;margin-top:32px;letter-spacing:-.025em}
+.lead{font:clamp(20px,2.5vw,26px)/1.46 Georgia,serif;max-width:61ch}section{padding:64px 0;border-bottom:1px solid var(--line);scroll-margin-top:40px}
+nav{position:sticky;top:0;background:#fcfdfff7;border-block:1px solid var(--line);z-index:4}nav>div{display:flex;gap:26px;overflow:auto;align-items:center;white-space:nowrap;padding-block:13px}nav a{font-size:14px;font-weight:650;text-decoration:none}
+figure{margin:25px 0;padding:24px;background:var(--pale);border-radius:16px}figcaption,small,.note{font-size:14px;line-height:1.55;color:#465678}figcaption{padding-top:12px}
+svg{display:block;width:100%;height:auto;fill:var(--ink);overflow:visible}svg text{font-family:inherit}
+button,select{font:inherit;font-size:15px;font-weight:600;border:1px solid #a5b5d3;background:white;padding:9px 13px;border-radius:8px;color:var(--ink);max-width:100%;cursor:pointer}
+button:hover,button[aria-pressed=true]{background:var(--blue);color:white;border-color:var(--blue)}
+:focus-visible{outline:3px solid #c76818;outline-offset:4px}
+.controls{display:flex;align-items:end;flex-wrap:wrap;gap:10px;margin:14px 0}label{display:grid;font-size:13px;font-weight:600;gap:4px}
+#demo{padding:24px clamp(12px,4vw,52px);margin-bottom:36px}
+#demo svg{max-width:740px;margin:auto}
+#demo .controls{justify-content:center}
+#demo p{margin:14px auto 0;text-align:center;font-size:15px}
+.blue{color:var(--blue)}.plum{color:var(--plum)}.teal{color:var(--mint)}
+aside{margin:24px 0;padding:16px 20px;background:#e4f5f1;border-left:4px solid var(--mint);max-width:80ch}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:28px}.split>*{min-width:0}
+.flow{display:flex;align-items:center;flex-wrap:wrap;gap:12px}.flow>span{flex:1;min-width:150px;padding:16px;background:white;border-radius:8px}.flow b,.flow small{display:block}
+.scroll,#archive section>div{overflow:auto}table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;font-size:14px;text-align:right}
+th,td{padding:10px;border-bottom:1px solid var(--line);white-space:nowrap}th{background:#e8effe}td:first-child,th:first-child{text-align:left}tr:hover{background:#f4f7ff}
+summary{cursor:pointer;font-weight:700;color:var(--blue);padding:14px 0}details{border-top:1px solid var(--line);margin-top:18px}
+.example{font:clamp(20px,3vw,31px)/1.5 Georgia,serif}.example b{font-family:inherit}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0}.chips span{background:white;padding:5px 10px;border:1px solid #cdd8ef;border-radius:5px;font-weight:600}
+.chips .mark{color:white;background:var(--blue)}.chips .other{background:var(--plum);color:white}
+#matrix button{font-variant-numeric:tabular-nums;min-width:86px}.prob{display:flex;overflow:hidden;border-radius:5px;color:white;font-weight:650;margin:12px 0;height:12px;background:var(--plum)}.prob span{background:var(--blue)}
+#chart{background:white;border-radius:8px}#chart text{font-size:14px}.legend{font-size:15px;margin:12px 0;font-weight:650}
+input[type=range]{accent-color:var(--blue);width:100%}#archive svg{max-width:680px;font-size:13px}
+footer{padding-block:36px;font-size:14px}.annot{font-size:14px;color:var(--mint);font-weight:700;margin-bottom:12px}
+@media(max-width:690px){main,header,nav>div,footer{padding-inline:17px}header{padding-top:32px}section{padding-block:40px}figure{padding:15px;margin-inline:-4px}.split{display:block}nav>div{gap:18px}#chart text{font-size:20px}#summary,#rep,#diffs{overflow:auto}#summary svg,#rep svg,#diffs svg{min-width:470px}.flow{display:grid}.flow i{display:none}th,td{padding:7px}.controls>*{max-width:100%}#demo button{font-size:13px;padding:8px}}
+@media print{nav,button,input{display:none}body{font-size:12px}section{padding:18px 0}figure,table,aside{break-inside:avoid}details>*{display:block!important}*{print-color-adjust:exact}h2{font-size:25px}}
+</style></head><body>
+<header><h1>What carries over into English?</h1>
+<p class="lead">A model reads Hebrew, learns a made-up grammar, or sees only traces of speech. Later, can it learn which English verb belongs here with fewer examples?</p>
+<figure id="demo">
+<svg viewBox="0 0 700 182" aria-label="The subject controls the verb across another noun" role="img">
+<defs><marker id="arr" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0 0L6 3L0 6" fill="#254cca"/></marker></defs>
+<path d="M139 82 C139 0 611 0 611 78" fill="none" stroke="#254cca" stroke-width="3" marker-end="url(#arr)"/>
+<text x="375" y="17" text-anchor="middle" font-size="21" fill="#254cca">controls agreement</text>
+<g font-size="48" text-anchor="middle" font-weight="600"><text x="45" y="126">The</text><text x="155" y="126" id="subject" fill="#254cca">dog</text><text x="328" y="126">near the</text><text id="noun" x="493" y="126" fill="#913778">cats</text><text id="verb" x="616" y="126" fill="#254cca">is</text><text x="678" y="126">…</text></g>
+<g font-size="19" text-anchor="middle"><text x="155" y="167" fill="#254cca">subject</text><text x="493" y="167" fill="#913778">nearby noun</text><text x="616" y="167" fill="#254cca">verb</text></g></svg>
+<div class="controls"><button id="flipS">Change dog ↔ dogs</button><button id="flipN">Change cat ↔ cats</button></div>
+<p id="explain" aria-live="polite"></p><figcaption>Try both switches. This diagram shows the English rule. <a href="#lab">Test the trained models on this exact sentence.</a></figcaption></figure></header>
+<nav><div><a href="#results">Findings</a><a href="#design">How it works</a><a href="#lab">Sentence lab</a><a href="#study1">Hebrew</a><a href="#study2">Morphology</a><a href="#study5">Degraded cues</a><a href="#explorer">All runs</a><a href="#evidence">Methods</a></div></nav>
+<main>
+<section id="results"><h2>What did the models learn?</h2>
+<p class="lead">The models picked up a local cue to number. When another noun came between the subject and the verb, every training history ended within half a percentage point of guessing on average.</p>
+<p>Across 75 new training runs, the English-only model shifted toward the right verb on <strong>66.5%</strong> of simple pairs. Add another noun and it made the correct choice <strong>56.3%</strong> of the time when the two nouns agreed, dropping to <strong>44.1%</strong> when they conflicted. The overall average of 50.2% hides that split.</p>
+<figure><div id="summary"></div><figcaption>Final word models, averaged over five starts. The blue bars show how often changing the subject pushed the verb preference in the right direction. The green bars show how often the model actually chose the right verb. A dashed line marks 50%.</figcaption></figure>
+<p>These experiments ask about <strong>sample efficiency</strong>. With the same amount of English practice, does one model learn faster? A head start can disappear by the end, so the guide tracks the journey as well as the final score.</p></section>
+<section id="design"><h2>What survives the switch?</h2>
+<p>Imagine two copies of the same randomly initialized brain. One starts learning English immediately. The other gets a first round of practice. We then replace its vocabulary interface and give it the exact same English batches as its twin.</p>
+<figure><div class="flow"><span><b>First exposure</b><small>230,400 training targets in one of 14 conditions, or skip this stage</small></span><i>→</i><span><b>Reset</b><small>Restore the initial input and output weights. Restart the optimizer.</small></span><i>→</i><span><b>English</b><small>230,400 targets from ordinary text. Predict one token at a time.</small></span><i>→</i><span><b>Probe</b><small>At eight points, score the same contrasts without giving feedback.</small></span></div>
+<figcaption>The transformer blocks and learned positions survive. Any effect could come from those weights, including easier optimization. English-only gets half as many total updates. The shuffled controls get the same compute.</figcaption></figure>
+<h3>Why rebuild the original test?</h3>
+<div class="split"><div><b>First pass · tiny pieces of text</b><p>Our original model predicted bytes. It had to learn spellings as well as syntax. A longer answer involves more predictions, so a preference for shorter strings can affect sentence scores.</p><div class="chips"><span>a</span><span>r</span><span>e</span></div></div>
+<div><b>Second pass · one word at a time</b><p>Each alternative is a single token. The larger model sees the same prefix and compares two verbs directly. This removes the difference in answer length, while introducing a limited vocabulary.</p><div class="chips"><span>are</span></div></div></div>
+<p>The second model has 233,728 parameters versus 84,641 originally. We changed several things together, so we cannot attribute differences across versions solely to size or tokenization.</p>
+<details><summary>What a transformer actually sees</summary><p>The model converts each token into a vector and adds its position. Two layers of attention can combine information from previous positions. A final projection assigns a score to every possible next token. Training rewards higher probability on the observed next token. No one labels the subject for the model during English training.</p><p>A seed fixes the initial weights and random sampling. Pairing seeds makes each comparison more like testing twins. Changing seeds tests whether a difference survives a different initialization and training sequence. All seeds still use the same underlying texts.</p></details></section>
+<section id="lab"><h2>Watch a single prediction change</h2><p>Choose a training history. Change the subject or the nearby noun above, or pick a cell below. The readout uses actual stored scores for <strong>is</strong> and <strong>are</strong>.</p>
+<figure><div class="controls"><label>First exposure<select id="history"></select></label><label>Seed<select id="seed"></select></label></div>
+<div class="split"><div><div id="matrix" class="scroll"></div><small>Each cell shows the probability of “are” among the two choices. Rows change the subject. Columns change the distractor.</small></div>
+<div><div id="phrase" class="example"></div><div class="prob"><span id="prob"></span></div><div id="prediction" aria-live="polite"></div></div></div>
+<label>English training targets · <output id="seen"></output><input type="range" id="stage" min="0" max="7" value="7" step="1"></label>
+<figcaption>The slider steps through recorded checkpoints. Probabilities exclude all other words. Blue represents “is” and purple represents “are.” The correct verb in the opening diagram follows the English rule even when the model disagrees.</figcaption></figure>
+<h3>How can a model notice a change and still be wrong?</h3>
+<p>Suppose “are” rises from 10% for <em>dog</em> to 30% for <em>dogs</em>. The model moved in the right direction. It still chooses “is” twice.</p>
+<figure><div class="split"><div>One dog · 10% for “are”<div class="prob"><span style="width:90%"></span></div></div><div>Two dogs · 30% for “are”<div class="prob"><span style="width:70%"></span></div></div></div>
+<figcaption>Illustration only. This pair earns a directional hit, one correct decision out of two, and zero credit for getting both right.</figcaption></figure>
+<p><strong>Direction</strong> asks whether pluralizing the subject increases the relative preference for a plural verb. Even a microscopic change counts. <strong>Accuracy</strong> asks which verb wins. <strong>Both correct</strong> is the strictest measure, requiring the model to switch answers correctly.</p></section>
+<section id="study1"><div class="annot">Study 1</div><h2>Does Hebrew give English a head start?</h2>
+<p>Hebrew offers a useful test because a familiar phrase can express agreement in a different place. In “the big houses,” English marks the plural on the noun. In Hebrew, the adjective changes too.</p>
+<figure><div class="split"><div><small>One house</small><div class="example" lang="he" dir="rtl">הבית הגדול</div>the house · the big</div><div><small>Several houses</small><div class="example" lang="he" dir="rtl">הבת<b class="blue">ים</b> הגדול<b class="blue">ים</b></div>the houses · the big (plural)</div></div><figcaption>Illustration of agreement. Read the Hebrew from right to left. The model trains on a corpus, with no translation pairs.</figcaption></figure>
+<p>Comparing Hebrew against a fresh start measures the effect of all extra training. Comparing it against the same tokens shuffled inside their sentences asks a narrower question about order. The shuffle preserves word counts, sentence lengths and whatever information remains in each token.</p>
+<aside>Hebrew beat shuffled Hebrew by 3.65 percentage points on local direction across the learning curve. Against a fresh start, the difference was just 0.05 points. One plausible explanation is that the shuffle hurts. The data do not establish an advantage over skipping pretraining.</aside><div id="hpanel"></div>
+<details><summary>What happened with the original byte models?</summary><p>Test costs were 3.779 bits per symbol from scratch, 3.535 after Hebrew and 3.528 after shuffled Hebrew. For perspective, the 0.244-bit improvement corresponds to about 18% higher geometric mean probability for the observed next symbol. Ordered Hebrew showed no clear advantage over its shuffle. Held-out grammar accuracy was 50.65%, 49.29% and 48.85% respectively.</p></details></section>
+<section id="study2"><div class="annot">Study 2</div><h2>Can agreement itself transfer?</h2>
+<p>Turkish, Hebrew and French differ in many ways at once. In these datasets, ten uses of the same frequent noun, verb or adjective produced roughly 5.73 distinct forms in Turkish, 3.13 in Hebrew and 2.69 in French. Genre and annotation matter too. Three corpora cannot establish a general law of morphological complexity.</p>
+<figure><h3 style="margin-top:0">Build a tiny language</h3>
+<div class="controls" id="synthetic"><button data-mode="rich">Agreement</button><button data-mode="broken">Scrambled suffixes</button><button data-mode="flat">Flat suffixes</button></div>
+<div id="chips" class="chips"></div><div id="chiptext"></div><figcaption>Illustrative ten-symbol sequence. The letters stand for marker IDs. All three streams share stems and slot positions. In the scrambled condition, the repeated slots are independently permuted across sentences.</figcaption></figure>
+<p>The cleanest contrast is agreement versus scrambled suffixes. Both have the same marker frequencies at each position. Only the first reliably repeats the earlier marker. This tests copying across intervening symbols, a small part of what real morphology does.</p>
+<aside>Agreement scored 1.32 points higher than scrambled markers on conflict accuracy across training, yet 1.07 points lower on distant direction. On final conflict accuracy it was also lower. These measures give no consistent evidence that repeating markers taught a transferable rule.</aside><div id="mpanel"></div>
+<h3>The promising result we checked twice</h3><p>We also explicitly taught a two-choice task in the earlier byte experiment. Every sentence used the same frame, “The X near the Y …” The model needed at least 90% accuracy in both easy and conflicting cases at two successive checks. In three initial seeds, synthetic agreement beat scrambled suffixes twice and tied once. We repeated it with ten new seeds.</p>
+<figure><div id="rep"></div><figcaption>Each row is a fresh run. Blue dots mark the number of examples required after agreement training. Purple diamonds mark the scrambled control. Earlier is better. Checks were 800 examples apart.</figcaption></figure>
+<p>Agreement won four times, tied five times and lost once. Against a fresh model it won four and tied six. With ties excluded, two-sided sign tests gave 0.375 and 0.125. Both comparisons remain uncertain. Also, a model can solve this frame by inspecting a familiar suffix at a fixed position. The newer word experiment removes that explicit teaching signal.</p></section>
+<section id="study5"><div class="annot">Study 5</div><h2>What remains when words disappear?</h2>
+<p>Start with the question that motivated this work. Could a learner benefit from the shape of language before it recognizes words? We gave each model one representation of a separate pool of 3,890 English sentences, then taught it English on a different 7,778 sentences.</p>
+<figure><div class="example">The little dogs are running.</div>
+<div class="controls" id="signal"><button data-mode="boundary">Lengths</button><button data-mode="stress">Stress</button><button data-mode="pos">Word classes</button><button data-mode="clear">Full text</button></div>
+<div id="signalchips" class="chips"></div><div id="signaltext"></div><figcaption>Hand-worked illustration. Each mark is a training symbol. A sentence end is shown as ↵. Stress uses a pronunciation dictionary. POS means part of speech, a label supplied by human annotation.</figcaption></figure>
+<p>The length control redistributes sentence ends. Stress and POS controls keep the ends in place and shuffle the other symbols across the corpus. The full-text reference receives extra English. The length and POS streams count punctuation, while the stress stream omits it.</p>
+<aside>In the original byte study, lengths gained 0.60 points over shuffled lengths across the grammar curve. On the newer distant direction measure the difference was −1.10 points. Stress gained only 0.23 points and tags lost 0.67. The earlier signal did not generalize clearly to this test.</aside><div id="cpanel"></div>
+<aside><strong>Where the analogy stops.</strong> These models never heard sound. We did not measure pitch, tempo, maternal speech, socioeconomic circumstances or developmental milestones. Even a large effect here would be about learning from symbolic input. It would not establish a benefit from talking more during pregnancy.</aside></section>
+<section id="explorer"><h2>Compare any two training histories</h2>
+<p>Start with Hebrew versus shuffled Hebrew. Try the scrambled suffix control, or contrast matching and conflicting nouns. Select a seed to see the individual trajectory behind each average.</p>
+<figure><div class="controls"><label>Blue line<select id="a"></select></label><label>Purple dashed line<select id="b"></select></label><label>Run<select id="which"></select></label></div>
+<label>Measure<select id="metric"></select></label><div class="legend" id="legend"></div>
+<svg id="chart" role="img" aria-label="Selected learning curves" viewBox="0 0 720 310"></svg>
+<div id="readout"></div><figcaption id="description"></figcaption>
+<details><summary>Read the exact checkpoints</summary><div class="scroll" id="exact"></div></details></figure>
+<h3>Does the result depend on the seed?</h3>
+<div id="diffs"></div>
+<p class="note">Each dot compares two models that started with matched weights and saw English in the same order. Each difference averages the learning curve from 19,200 to 230,400 English targets, weighting longer intervals more heavily. The zero-exposure point is visible above and excluded here. A positive value favors blue. Bits reverse sign because lower cost is better.</p>
+<h3>All 15 conditions at the finish</h3><p>These are means across five seeds. Test cost comes from separate English text. The agreement probes are fixed diagnostics reused across training. Green marks values above 50%, purple below. Darker shading shows a larger distance from 50%.</p><div id="all" class="scroll"></div></section>
+<section id="evidence"><h2>How much should we trust this?</h2>
+<h3>Things we can check directly</h3><ul>
+<li>The agreement probe has 16 nouns, 3 verb pairs and 2,016 prefixes. The 48 local subject pairs give 144 verb comparisons. The 960 longer pairs give 2,880 comparisons. Each pair changes just the subject number.</li>
+<li>Local frames include “the dog,” “today the dog” and “the new dog.” Longer frames use “near” or “with,” all 15 other nouns and both numbers. Verb pairs are is/are, was/were and has/have. Some combinations sound odd. This is a deliberately narrow diagnostic.</li>
+<li>The match and conflict sets have equal weight. An oracle that always follows the last noun gets 100% on matches and 0% on conflicts. We tested that behavior in code, alongside an oracle that follows the subject and a model with all scores tied.</li></ul>
+<h3>Why five seeds still leave uncertainty</h3>
+<p>Thousands of related prompts do not give thousands of independent training runs. There are five starts per condition, sharing the same corpus. Even the smallest possible two-sided sign-flip probability for five nonzero differences is 2/32, or 0.0625. The many comparisons make isolated favorable results particularly easy to find. Treat them as hypotheses to test again.</p>
+<details><summary>Architecture, sampling and vocabulary coverage</summary>
+<p>The word model uses two causal transformer layers, four attention heads, width 64, context 24, AdamW at 0.0025, and 1,200 updates of 8 × 24 targets per stage. Each seed from 41 through 45 uses paired English training windows sampled with replacement. The source and target use separate vocabularies. We restore the same initial input embeddings and output head and retain positions and transformer blocks.</p>
+<p>The 1,024-token inventory reserves two IDs for unknown words and boundaries. English includes the test words by design, provided they occur in training. The remaining vocabulary follows training counts. Unknown tokens account for about 22% of English training symbols, 26% in Hebrew, 38% in Turkish and 28% in French. Equal budgets reuse the smaller Turkish corpus more often. Synthetic and degraded streams use fixed symbol IDs directly.</p>
+<p>Development cost measures all complete 24-target windows in the development stream. Final test cost uses 26,568 targets. Costs include unknowns and boundaries. Never compare a bit per word-token directly to a bit per byte. The word-model probes were generated separately, with no guarantee that every short prefix is absent from training.</p></details>
+<details><summary>Equations in plain language</summary>
+<p>Let L be the model score for “are” minus the score for “is.” The two-choice probability for “are” is 1 / (1 + exp(−L)). Direction compares L for “dogs” with L for “dog,” holding the rest fixed. Accuracy checks whether L is positive for plural and negative for singular. Ties count half. Both-correct requires two strict wins.</p>
+<p>Prediction cost averages −log₂ of the observed token probability. One bit less corresponds to twice the geometric mean probability. To compute the curve average, take the mean of each neighboring pair of scores, multiply by the number of training targets between them, sum and divide by 211,200.</p></details>
+<h3>What I would test next</h3>
+<p>First, train a fresh English baseline until it reliably beats chance on conflict cases in a separate development set. Freeze that training recipe. Then use untouched nouns, irregular plurals, unfamiliar sentence frames and new corpora. Compare agreement against its scrambled control with a larger number of paired starts. Those tests would make it harder to succeed through a memorized ending or a fixed word position.</p>
+<h3>Research behind the choices</h3>
+<p><a href="https://aclanthology.org/2023.findings-acl.856/">Oba and colleagues</a> motivate comparing learning trajectories after different first languages. <a href="https://aclanthology.org/2023.emnlp-main.198/">Oolong</a> illustrates why replacing embeddings can itself affect transfer. <a href="https://aclanthology.org/2021.tacl-1.16/">Park and colleagues</a> connect morphology results to tokenization. <a href="https://aclanthology.org/2022.acl-long.504/">Ri and Tsuruoka</a> tested transfer from artificial structures. The original evaluation draws on <a href="https://aclanthology.org/2020.tacl-1.25/">BLiMP</a>. <a href="https://pubmed.ncbi.nlm.nih.gov/34856424/">A simulation of prosodic segmentation</a> shows why the quality of boundary cues matters.</p>
+<details id="archive"><summary>Open the complete first experiment, data sources and original tables</summary><!--ORIGINAL--></details>
+</section></main><footer>All charts and model readouts are stored in this file. You can explore it offline. The accompanying archive contains the training code and machine-readable results.</footer>
+<script>
+const D=/*RECORDS*/, $=id=>document.getElementById(id), R=D.runs, L=D.labels, names=Object.keys(L);
+const mean=x=>x.reduce((a,b)=>a+b,0)/x.length, pct=x=>(100*x).toFixed(1)+'%', sign=x=>(x>0?'+':'')+x.toFixed(2);
+const blue='#254cca', plum='#913778', green='#007468', grid='#c6d3ea';
+const table=(cols,rows)=>'<table><thead><tr>'+cols.map(x=>'<th>'+x+'</th>').join('')+'</tr></thead><tbody>'+rows.map(r=>'<tr>'+r.map(x=>'<td>'+x+'</td>').join('')+'</tr>').join('')+'</tbody></table>';
+function options(id,vals,def){$(id).innerHTML=Object.entries(vals).map(([k,v])=>'<option value="'+k+'">'+v+'</option>').join('');$(id).value=def}
+function final(a,k){return mean(R[a].map(o=>o.curve.at(-1)[k]))}
+function text(x,y,str,anchor='start',size=15,color='#16274a'){return '<text x="'+x+'" y="'+y+'" text-anchor="'+anchor+'" font-size="'+size+'" fill="'+color+'">'+str+'</text>'}
+function line(x,y,X,Y,c=grid,d=1,dash=''){return '<line x1="'+x+'" y1="'+y+'" x2="'+X+'" y2="'+Y+'" stroke="'+c+'" stroke-width="'+d+'" stroke-dasharray="'+dash+'"/>'}
+function wrap(w,h,body,label){return '<svg viewBox="0 0 '+w+' '+h+'" role="img" aria-label="'+label+'">'+body+'</svg>'}
+let S=0,N=1;
+options('history',L,'scratch');const seeds={41:'41',42:'42',43:'43',44:'44',45:'45'};options('seed',seeds,'41');
+function lab(){
+ const dog='dog'+(S?'s':''),cat='cat'+(N?'s':''),v=S?'are':'is';
+ $('subject').textContent=dog;$('noun').textContent=cat;$('verb').textContent=v;
+ $('explain').textContent='“'+dog+'” takes “'+v+'”. '+(S===N?'Both nouns point to the same answer.':'Following “'+cat+'” would give the wrong answer.');
+ const p=R[$('history').value][+$('seed').value-41].curve[+$('stage').value], prob=(s,n)=>1/(1+Math.exp(-p.example[n][s]));
+ $('matrix').innerHTML=table(['Subject','near the cat','near the cats'],[0,1].map(s=>[s?'dogs':'dog',...[0,1].map(n=>'<button data-s="'+s+'" data-n="'+n+'" aria-pressed="'+(S===s&&N===n)+'">'+pct(prob(s,n))+'</button>')]));
+ $('matrix').querySelectorAll('button').forEach(b=>b.onclick=()=>{S=+b.dataset.s;N=+b.dataset.n;lab();$('matrix').querySelector('[aria-pressed=true]').focus({preventScroll:true})});
+ let q=prob(S,N); $('prob').style.width=pct(1-q);$('phrase').textContent='The '+dog+' near the '+cat+' …';
+ $('prediction').innerHTML='<b class="blue">is '+pct(1-q)+'</b> · <b class="plum">are '+pct(q)+'</b><br>'+ (q===.5?'Tie':(q>.5)===!!S?'Correct choice':'Incorrect choice')+'. Expected “'+v+'.”';
+ $('seen').textContent=(192*p.step).toLocaleString('en-US');
+}
+$('flipS').onclick=()=>{S=1-S;lab()};$('flipN').onclick=()=>{N=1-N;lab()};
+for(const id of ['history','seed','stage'])$(id).oninput=lab;lab();
+function chips(id,items,desc){const buttons=$(id).querySelectorAll('button');function change(k){
+ buttons.forEach(b=>b.setAttribute('aria-pressed',b.dataset.mode===k));
+ $(id==='signal'?'signalchips':'chips').innerHTML=items[k].split(' ').map(w=>'<span class="'+(w==='A'?'mark':w==='B'?'other':'')+'">'+w+'</span>').join('');
+ $(id==='signal'?'signaltext':'chiptext').textContent=desc[k]}
+ buttons.forEach(b=>b.onclick=()=>change(b.dataset.mode));change(buttons[0].dataset.mode)}
+chips('synthetic',{rich:'lom A · vek B zun A pil B ↵',broken:'lom A · vek B zun C pil A ↵',flat:'lom — · vek — zun — pil — ↵'},{rich:'The first marker A returns after the verb stem. The second marker B returns at the end.',broken:'The first two markers stay put. Later markers come from other sentences, so copying is unreliable.',flat:'Every slot has one constant marker. There is no number or class distinction to track.'});
+chips('signal',{boundary:'• • • • • • ↵',stress:'strong strong weak strong strong strong weak ↵',pos:'DET ADJ NOUN AUX VERB PUNCT ↵',clear:'the little dogs are running . ↵'},{boundary:'Six positions and a boundary. All token identities are gone.',stress:'One symbol per syllable. Word boundaries disappear. These are dictionary stress classes, not measured acoustic timing.',pos:'Each token becomes its grammatical category. This is privileged information from a treebank.',clear:'The words and punctuation survive. The word model lowercases its input.'});
+let sum='';
+['scratch','he','rich','stress','clear'].forEach((a,i)=>{
+ const y=38+56*i;sum+=text(0,y+6,L[a],'start',16);
+ ['local','distant'].forEach((k,j)=>{let x=141+j*247;
+ [k+'_sensitivity',k].forEach((key,r)=>{const v=final(a,key),yy=y+r*19;sum+=line(x,yy,x+v*185,yy,r?green:blue,12)+text(x+v*185+6,yy+5,pct(v),'start',14)});
+ sum+=line(x+92.5,y-10,x+92.5,y+30,'#435678',1.4,'3 3')})});
+$('summary').innerHTML=wrap(615,304,text(141,15,'Simple subject')+text(388,15,'Intervening noun')+sum,'Direction and accuracy by subject distance');
+const metrics={local_sensitivity:'Local direction',distant_sensitivity:'Distant direction',local:'Local accuracy',distant:'Distant accuracy',match:'Matching nouns',conflict:'Conflicting nouns',bits:'Development bits',local_both:'Both correct · local',distant_both:'Both correct · distant'};
+function mini(i){
+ const c=D.comparisons[i*9],a=c.first,b=c.reference;
+ const curve=arm=>R[arm][0].curve.map((p,j)=>mean(R[arm].map(o=>o.curve[j].local_sensitivity)));
+ const x=j=>55+R[a][0].curve[j].step/1200*475,y=v=>218-205*v;
+ let out='';
+ for(let v of [0,.25,.5,.75,1])out+=text(46,y(v)+5,(v*100)+'%','end',16)+line(55,y(v),530,y(v),v===.5?'#7688a9':grid,1,v===.5?'4 4':'');
+ [a,b].forEach((arm,index)=>{let pts=curve(arm),col=index?plum:blue;pts.forEach((v,j)=>{
+ if(j)out+=line(x(j-1),y(pts[j-1]),x(j),y(v),col,3,index?'6 5':'');
+ out+='<circle cx="'+x(j)+'" cy="'+y(v)+'" r="3" fill="'+col+'"><title>'+L[arm]+' · '+pct(v)+'</title></circle>'})});
+ for(let j of [0,3,5,7])out+=text(x(j),242,(j?Math.round(R[a][0].curve[j].step*.192)+'k':'0'),'middle',16);
+ return '<figure><b>Local direction during English training</b><div class="legend"><span class="blue">━ '+L[a]+'</span> &nbsp; <span class="plum">┄ '+L[b]+'</span></div>'+wrap(570,250,out,'Local direction by training exposure')+'<figcaption>Five-seed average by English targets seen. The dashed horizontal line marks 50%. At zero targets the English vocabulary has just been reset.</figcaption><button style="margin-top:12px" data-compare="'+i+'">Explore this comparison</button></figure>'
+}
+for(const [id,ps] of Object.entries({hpanel:[0,1],mpanel:[4,5,2,3],cpanel:[6,7,8,9]})){
+ let rows=ps.map(i=>{const d=D.comparisons.slice(i*9,i*9+9);return [L[d[0].first]+' vs '+L[d[0].reference],...[0,1,5].map(j=>sign(d[j].average))]});
+ $(id).innerHTML=mini(ps[0])+'<div class="scroll">'+table(['Curve change · points','Local direction','Distant direction','Conflict accuracy'],rows)+'</div><small>Positive favors the first condition. Each value averages paired differences over training.</small>'}
+let rep='';D.rep.forEach(([a,b],i)=>{let y=i*27+36,x=t=>128+(t-1600)*.24;rep+=text(10,y+5,'Seed '+(101+i))+line(x(a),y,x(b),y,grid,4)+'<circle cx="'+x(a)+'" cy="'+(y-3)+'" r="6" fill="'+blue+'"/><rect x="'+(x(b)-5)+'" y="'+(y-2)+'" width="10" height="10" transform="rotate(45 '+x(b)+' '+(y+3)+')" fill="'+plum+'"/>'});
+$('rep').innerHTML=wrap(580,300,text(128,15,'1,600','middle')+text(320,15,'2,400','middle')+text(512,15,'3,200','middle')+rep,'Replication examples by seed');
+options('a',L,'he');options('b',L,'he_shuffle');options('metric',metrics,'local_sensitivity');options('which',{all:'Five-seed mean',...seeds},'all');
+function explore(){
+ let a=$('a').value,b=$('b').value,k=$('metric').value,seed=$('which').value,bits=k==='bits',fmt=v=>bits?v.toFixed(3):pct(v);
+ let series=arm=>R[arm][0].curve.map((_,i)=>mean(R[arm].filter(o=>seed==='all'||o.seed===+seed).map(o=>o.curve[i][k])));
+ let u=series(a),v=series(b),t=R[a][0].curve.map(p=>p.step*192);
+ let lo=bits?Math.floor(Math.min(...u,...v)):Math.max(0,Math.floor(Math.min(.49,...u,...v)*10)/10),hi=bits?Math.ceil(Math.max(...u,...v)):Math.min(1,Math.ceil(Math.max(.51,...u,...v)*10)/10);
+ const X=n=>84+n/230400*598,Y=n=>265-(n-lo)/(hi-lo)*237;
+ let svg='';
+ for(let i=0;i<=4;i++){const r=lo+(hi-lo)*i/4;svg+=line(84,Y(r),682,Y(r))+text(73,Y(r)+5,bits?r.toFixed(1):pct(r),'end')}
+ if(!bits)svg+=line(84,Y(.5),682,Y(.5),'#576c91',1.3,'4 5');
+ for(let j of [0,3,5,7])svg+=text(X(t[j]),295,j?Math.round(t[j]/1000)+'k':'0','middle');
+ [u,v].forEach((s,i)=>{let color=i?plum:blue;s.forEach((n,j)=>{if(j)svg+=line(X(t[j-1]),Y(s[j-1]),X(t[j]),Y(n),color,3,i?'8 5':'');svg+='<circle cx="'+X(t[j])+'" cy="'+Y(n)+'" r="4" fill="'+color+'"><title>'+t[j]+' · '+fmt(n)+'</title></circle>'})});
+ $('chart').innerHTML=svg;$('legend').innerHTML='<span class="blue">━ '+L[a]+'</span> &nbsp; <span class="plum">┄ '+L[b]+'</span>';
+ $('readout').textContent='At 230,400 targets · '+fmt(u.at(-1))+' versus '+fmt(v.at(-1));
+ $('description').textContent='Horizontal axis shows English targets. Vertical scale adapts to the selection. '+(bits?'Lower cost is better.':'Higher is better. The 50% line is for orientation. For both-correct, two independent guesses would score 25%.');
+ $('exact').innerHTML=table(['Targets',L[a],L[b]],t.map((n,i)=>[n,fmt(u[i]),fmt(v[i])]));
+ const area=o=>o.curve.slice(2).reduce((z,p,i)=>z+(p[k]+o.curve[i+1][k])*.5*(p.step-o.curve[i+1].step)/1100,0);
+ let ds=R[a].map((o,i)=>(area(o)-area(R[b][i]))*(bits?-1:100)),m=Math.max(...ds.map(Math.abs),.01),d='';
+ ds.forEach((n,i)=>{let y=46+i*30,x=290+n/m*176;d+=text(5,y+5,'Seed '+(41+i))+line(290,y,x,y,n>=0?blue:plum,3)+'<circle cx="'+x+'" cy="'+y+'" r="6" fill="'+(n>=0?blue:plum)+'"/>'+text(565,y+5,sign(n),'end')});
+ $('diffs').innerHTML=wrap(580,196,line(290,27,290,180)+text(108,15,'Favors purple')+text(290,15,'0','middle')+text(470,15,'Favors blue','end')+d,'Paired differences for all five seeds')+'<strong>Five-seed mean · '+sign(mean(ds))+(bits?' bits saved':' percentage points')+'</strong>'}
+for(let id of ['a','b','which','metric'])$(id).oninput=explore;explore();
+$('all').innerHTML=table(['Exposure','Local direction','Distant direction','Local accuracy','Distant accuracy','Match','Conflict','Test bits'],names.map(a=>[L[a],...Object.keys(metrics).slice(0,6).map(k=>pct(final(a,k))),mean(R[a].map(o=>o.test_bits)).toFixed(3)]));
+document.querySelectorAll('[data-compare]').forEach(b=>b.onclick=()=>{
+ const c=D.comparisons[+b.dataset.compare*9];$('a').value=c.first;$('b').value=c.reference;$('metric').value='local_sensitivity';$('which').value='all';explore();location.hash='explorer'
+});
+for(const row of $('all').querySelectorAll('tbody tr')){
+ for(const cell of Array.from(row.cells).slice(1,-1)){
+ const d=parseFloat(cell.textContent)-50;
+ cell.style.backgroundColor='rgba('+(d>0?'0,116,104,':'145,55,120,')+Math.min(.24,Math.abs(d)/80)+')';
+ }}
+if(location.hash==='#s1'||location.hash==='#s2'||location.hash==='#s5')$('archive').open=true;
+</script></body></html>
